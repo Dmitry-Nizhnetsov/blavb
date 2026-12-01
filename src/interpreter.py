@@ -8,6 +8,8 @@ from constants import MIN_ARGC_INTERP, SHIFT_AMOUNT
 from constants import BITS_CONST, BITS_OFFSET, BITS_ADDR
 from constants import MEMORY_SIZE, SHIFT_BYTE_1
 from constants import SHIFT_BYTE_2, SHIFT_BYTE_3, MASK_OPCODE
+from constants import SIZE_LOAD_CONST, SIZE_READ_MEM
+from constants import SIZE_WRITE_MEM, SIZE_UNARY_MINUS
 
 
 def mask(n):
@@ -56,14 +58,14 @@ def run_program(bytecode, dump_path, start, end):
             b3 = bytecode[pc + 2]
             val = b1 | (b2 << SHIFT_BYTE_1) | (b3 << SHIFT_BYTE_2)
             acc = (val >> SHIFT_AMOUNT) & mask(BITS_CONST)
-            pc += 3
+            pc += SIZE_LOAD_CONST
 
         elif opcode == OP_READ_MEM:
             b2 = bytecode[pc + 1]
             val = b1 | (b2 << SHIFT_BYTE_1)
             offset = (val >> SHIFT_AMOUNT) & mask(BITS_OFFSET)
             acc = memory[acc + offset]
-            pc += 2
+            pc += SIZE_READ_MEM
 
         elif opcode == OP_WRITE_MEM:
             b2 = bytecode[pc + 1]
@@ -73,7 +75,11 @@ def run_program(bytecode, dump_path, start, end):
             val |= (b3 << SHIFT_BYTE_2) | (b4 << SHIFT_BYTE_3)
             addr = (val >> SHIFT_AMOUNT) & mask(BITS_ADDR)
             memory[addr] = acc
-            pc += 4
+            pc += SIZE_WRITE_MEM
+
+        elif opcode == OP_UNARY_MINUS:
+            acc = -acc
+            pc += SIZE_UNARY_MINUS
 
         else:
             break
