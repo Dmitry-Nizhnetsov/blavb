@@ -30,4 +30,4 @@ python src/assembler.py tests/test_prog.yaml out.bin --test
 Запуск интерпретатора (сохранение дампа памяти в XML с адреса 1000 по 1008):
 
 bash
-python src/interpreter.py out.bin dump.xml 1000 1008
+python src/interpreter.py out.bin dump.xml 1000 1008.
